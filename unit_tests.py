@@ -61,6 +61,9 @@ class RectangleTestCase(unittest.TestCase):
        self.assertEqual(res, 6)
 
 class CircleTestCase(unittest.TestCase):
+    def test_fractional_circle_area(self):
+        self.assertAlmostEqual(circle.area(0.5), math.pi / 4)
+
     
     #тесты для площади круга
 
@@ -202,3 +205,6 @@ class TriangleTestCase(unittest.TestCase):
     def test_float_perimeter(self):
        res = triangle.perimeter(1.5, 1.5, 1.5)
        self.assertEqual(res, 4.5)
+
+    def test_fractional_triangle_area(self):
+        self.assertAlmostEqual(triangle.area(1.5, 0.5), 0.375)
