@@ -1,0 +1,57 @@
+npm notice run geometry-08@1.0.0 capture
+npm notice run CAPTURE=1 playwright test
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:30] "GET / HTTP/1.1" 200 -
+
+Running 8 tests using 1 worker
+
+(node:36308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:31] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:31] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:31] "GET /bootstrap.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:31] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:31] "POST /api/calculate HTTP/1.1" 200 -
+  ✓  1 tests/scenario.spec.js:10:1 › прямоугольник с клавиатуры, реальный API и очистка (529ms)
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:31] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:31] "GET /bootstrap.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:31] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:31] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:31] "POST /api/calculate HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "POST /api/calculate HTTP/1.1" 200 -
+  ✓  2 tests/scenario.spec.js:29:1 › круг и квадрат вызывают реальные функции, смена сбрасывает результат (286ms)
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET /bootstrap.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET /style.css HTTP/1.1" 200 -
+  ✓  3 tests/scenario.spec.js:42:1 › пустые и недопустимые размеры (400ms)
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET /bootstrap.css HTTP/1.1" 200 -
+  ✓  4 tests/scenario.spec.js:57:1 › двойной клик и Enter во время задержки дают один запрос (307ms)
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:32] "GET /bootstrap.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "POST /api/calculate HTTP/1.1" 200 -
+  ✓  5 tests/scenario.spec.js:79:31 › ответ 204 и успешный повтор (267ms)
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET /bootstrap.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "POST /api/calculate HTTP/1.1" 200 -
+  ✓  6 tests/scenario.spec.js:79:31 › ответ 503 и успешный повтор (244ms)
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET /bootstrap.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "POST /api/calculate HTTP/1.1" 200 -
+  ✓  7 tests/scenario.spec.js:91:1 › телефон 360px (214ms)
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET / HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET /style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET /bootstrap.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [18/Dec/2026 05:45:33] "POST /api/calculate HTTP/1.1" 400 -
+  ✓  8 tests/scenario.spec.js:99:1 › API отклоняет неверный размер при обходе формы (64ms)
+
+  8 passed (3.4s)
