@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геометрия · Площадь и периметр</title>
+<link rel="stylesheet" href="/bootstrap.css"><link rel="stylesheet" href="/style.css">
+<header><div class="wrap d-flex align-items-center gap-2"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006657"/><path d="M6 24 16 6l10 18Z" stroke="white" fill="none" stroke-width="2"/><circle cx="16" cy="18" r="4" fill="#d2ff90"/></svg>Геометрия <small class="ms-auto">Планиметрия</small></div></header>
+<main class="wrap">
+<h1>Площадь и периметр</h1>
+<p>Выберите фигуру и укажите размеры в сантиметрах.</p>
+<div class="layout">
+<form class="card" novalidate>
+<fieldset id="fields"><legend>Фигура</legend>
+<div class="shapes">
+<label><input type="radio" name="shape" value="rectangle" checked><i></i>Прямоугольник</label>
+<label><input type="radio" name="shape" value="square"><i></i>Квадрат</label>
+<label><input type="radio" name="shape" value="circle"><i></i>Круг</label>
+</div>
+<div id="inputs"></div>
+<small>От 0,01 до 10 000 см</small>
+<button class="btn btn-success w-100" type="submit">Рассчитать <span aria-hidden="true">→</span></button>
+</fieldset>
+<div role="alert"></div>
+</form>
+<section class="card overflow-hidden" aria-label="Чертёж и результат">
+<div class="board"><svg id="drawing" viewBox="0 0 440 250" role="img"></svg></div>
+<div class="results" role="status"><div>Площадь<strong id="area">—</strong></div><div id="per">Периметр<strong id="length">—</strong></div></div>
+</section>
+</div>
+<section class="history"><div class="d-flex align-items-center justify-content-between"><h2>История расчётов</h2><button class="btn btn-link" id="clear" hidden>Очистить</button></div>
+<p id="empty">Здесь появятся ваши расчёты за этот сеанс.</p><ol class="list-group" id="rows"></ol></section>
+</main><script src="/app.js"></script></html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Макет калькулятора геометрии · Практика 8</title>
+<style>
+:root{color-scheme:light;--green:#006657;--ink:#152f30;--muted:#526963;--line:#cbd9d2;--paper:#f4f7f2;--red:#992a22;--focus:#2354b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1060px,calc(100% - 32px));margin:28px auto 42px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.13;letter-spacing:-.04em}
+h2{font-size:21px;letter-spacing:-.02em}
+.small{color:var(--muted);font-size:14px}
+.lead{margin-top:8px;max-width:62ch}
+.preview-controls{margin:24px 0 16px;padding:14px 16px;background:#e8f1eb;border-radius:12px}
+.states{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer}
+.states button,.secondary{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:white}
+.states button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.frame{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.bar{border-bottom:1px solid var(--line);font-size:17px;font-weight:720;padding:14px 20px;display:flex;align-items:center;gap:9px}
+.mark{width:17px;height:17px;border-radius:4px;background:var(--green);display:inline-block;transform:rotate(12deg)}
+.workspace{padding:20px;display:grid;grid-template-columns: minmax(0,4fr) minmax(0,5fr);gap:14px}
+.panel{padding:18px;border:1px solid var(--line);border-radius:12px;min-width:0}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+legend{font-weight:650;margin-bottom:8px;padding:0}
+.figures{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.figures label{display:flex;align-items:center;gap:4px;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.figures input{accent-color:var(--green)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fields label{display:block;font-weight:640;font-size:14px}
+.fields input{width:100%;margin-top:5px;border:1px solid #879e95;border-radius:7px;padding:8px 9px;color:var(--ink);background:white}
+.fields [aria-invalid=true]{border:2px solid var(--red)}
+.primary{display:block;width:100%;margin-top:12px;border:0;border-radius:8px;color:white;background:var(--green);padding:10px 12px;font-weight:700}
+button:disabled,fieldset:disabled{opacity:.62;cursor:default}
+.primary:disabled{opacity:.8}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#notice:not(:empty){border-radius:8px;background:#f0f5f0;padding:9px 10px;margin-top:10px;font-size:14px}
+#notice[data-error=true]{color:var(--red);background:#fff0eb}
+.drawing{height:148px;border-radius:8px;background:#123f3d;background-image:radial-gradient(#47746c .75px,transparent 1px);background-size:14px 14px;display:grid;place-items:center;color:#fff}
+.shape{position:relative;width:45%;height:57%;background:#286653;border:2px solid #c8ff91}
+.shape.square{width:auto;aspect-ratio:1}
+.shape.circle{width:auto;aspect-ratio:1;border-radius:50%}
+.a,.b{position:absolute;font:13px system-ui;white-space:nowrap}
+.a{top:-22px;left:50%;transform:translateX(-50%)}
+.b{right:calc(100% + 6px);top:45%}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.metric{padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.metric strong{display:block;font-size:20px}
+.history{grid-column:1/-1}
+.history-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#history{margin:8px 0 0;padding-left:20px}
+.notes{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.notes p+p{margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:670px){main{margin:16px auto;width:calc(100% - 20px)}.workspace{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.panel{padding:12px}.drawing{height:125px}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>Калькулятор геометрии</h1>
+<p class="small lead">Кликабельный макет для практики 8. Пользователь выбирает фигуру, вводит размеры в сантиметрах и проверяет площадь и периметр.</p>
+</header>
+<section class="preview-controls" aria-labelledby="sample-label">
+<h2 id="sample-label">Состояния макета</h2>
+<p class="small">Выберите состояние или заполните форму для демонстрации сценария с имитацией ответа сервера.</p>
+<div class="states" id="states"></div>
+</section>
+<section class="frame" aria-label="Экран калькулятора">
+<header class="bar"><span class="mark" aria-hidden="true"></span>Геометрия</header>
+<div class="workspace">
+<form class="panel" id="calculator" novalidate>
+<fieldset id="controls">
+<legend>Фигура</legend>
+<div class="figures">
+<label><input name="shape" type="radio" value="rectangle" checked>Прямоугольник</label>
+<label><input name="shape" type="radio" value="square">Квадрат</label>
+<label><input name="shape" type="radio" value="circle">Круг</label>
+</div>
+<div class="fields">
+<label><span id="label-a">Длина, см</span><input id="a" inputmode="decimal" placeholder="Например, 12" aria-describedby="notice"></label>
+<label id="second">Ширина, см<input id="b" inputmode="decimal" placeholder="Например, 7,5" aria-describedby="notice"></label>
+</div>
+</fieldset>
+<button class="primary" id="submit" type="submit">Рассчитать</button>
+<p id="notice" role="status" aria-live="polite"></p>
+</form>
+<section class="panel" aria-label="Чертёж и расчёт">
+<div class="drawing" aria-hidden="true"><div class="shape" id="shape"><span class="a" id="size-a"></span><span class="b" id="size-b"></span></div></div>
+<div class="metrics" role="status">
+<div class="metric"><span class="small">Площадь</span><strong id="area">—</strong></div>
+<div class="metric"><span class="small" id="metric-label">Периметр</span><strong id="perimeter">—</strong></div>
+</div>
+</section>
+<section class="panel history">
+<div class="history-head"><h2>История расчётов</h2><button class="secondary" id="clear" hidden>Очистить</button></div>
+<p class="small" id="empty-history">История пока пуста.</p>
+<ul id="history" hidden></ul>
+</section>
+</div>
+</section>
+<section class="notes" aria-label="Решения в макете">
+<p><strong>Как использован AI.</strong> Codex предложил схему «форма → чертёж → результат → история» и состояния для демонстрации.</p>
+<p><strong>Что уточнили при сверке.</strong> Подписи размеров добавлены на чертёж. Ошибка и пустой ответ получили разные сообщения. При повторе сохраняются размеры. На узком экране форма, чертёж и история идут друг за другом.</p>
+</section>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const form=byId('calculator'), a=byId('a'), b=byId('b'), submit=byId('submit'), notice=byId('notice');
+const figures={rectangle:['Прямоугольник','Длина, см'],square:['Квадрат','Сторона, см'],circle:['Круг','Радиус, см']};
+const states={start:'Старт',input:'Ввод',loading:'Загрузка',success:'Результат',validation:'Ошибка ввода',error:'Ошибка сервера',empty:'Пустой ответ'};
+const fmt=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+let current='start', history=[], timer=null;
+const number=input=>Number(input.value.trim().replace(',','.'));
+const valid=value=>Number.isFinite(value)&&value>=.01&&value<=10000;
+function selected(){return form.elements.shape.value;}
+function setState(state,message=''){
+  current=state;
+  byId('controls').disabled=state==='loading';
+  submit.disabled=state==='loading';
+  submit.textContent=state==='loading'?'Вычисляем…':['error','empty'].includes(state)?'Повторить':'Рассчитать';
+  notice.textContent=message;
+  notice.dataset.error=String(['validation','error'].includes(state));
+  for(const button of byId('states').children)button.setAttribute('aria-pressed',String(button.dataset.state===state));
+}
+function updateDrawing(){
+  const kind=selected();
+  byId('label-a').textContent=figures[kind][1];
+  byId('second').hidden=kind!=='rectangle';
+  byId('shape').className='shape '+kind;
+  byId('size-a').textContent=valid(number(a))?fmt.format(number(a))+' см':kind==='circle'?'r':'a';
+  byId('size-b').textContent=kind==='rectangle'?(valid(number(b))?fmt.format(number(b))+' см':'b'):'';
+  byId('metric-label').textContent=kind==='circle'?'Длина окружности':'Периметр';
+}
+function renderHistory(){
+  const list=byId('history');list.replaceChildren();
+  for(const row of history){const li=document.createElement('li');li.textContent=row;list.append(li);}
+  list.hidden=!history.length;
+  byId('empty-history').hidden=!!history.length;
+  byId('clear').hidden=!history.length;
+}
+function resetResult(){
+  byId('area').textContent=byId('perimeter').textContent='—';
+  for(const field of [a,b])field.removeAttribute('aria-invalid');
+}
+function calculate(){
+  const kind=selected(),x=number(a),y=number(b);
+  const values=kind==='rectangle'?[x*y,2*(x+y)]:kind==='square'?[x*x,4*x]:[Math.PI*x*x,2*Math.PI*x];
+  byId('area').textContent=fmt.format(values[0])+' см²';
+  byId('perimeter').textContent=fmt.format(values[1])+' см';
+  history.unshift(figures[kind][0]+' · '+byId('area').textContent+' · '+byId('perimeter').textContent);
+  renderHistory();setState('success','Расчёт добавлен в историю.');
+}
+function demo(state){
+  clearTimeout(timer);
+  form.elements.shape.value='rectangle';
+  a.value=state==='start'?'':state==='validation'?'-2':'12';
+  b.value=state==='start'?'':'7,5';
+  history=[];renderHistory();resetResult();updateDrawing();
+  if(state==='success'){calculate();return;}
+  if(state==='validation')a.setAttribute('aria-invalid','true');
+  setState(state,{validation:'Длина должна быть от 0,01 до 10 000 см.',error:'Сервер недоступен. Повторите расчёт.',empty:'Сервер не вернул результат. Повторите расчёт.'}[state]);
+}
+for(const [state,title] of Object.entries(states)){
+  const button=document.createElement('button');button.textContent=title;button.dataset.state=state;
+  button.addEventListener('click',()=>demo(state));byId('states').append(button);
+}
+form.addEventListener('input',()=>{resetResult();updateDrawing();setState('input');});
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(current==='loading')return;
+  resetResult();
+  const bad=[a,...(selected()==='rectangle'?[b]:[])].find(input=>!valid(number(input)));
+  if(bad){bad.setAttribute('aria-invalid','true');setState('validation','Введите размер от 0,01 до 10 000 см.');bad.focus();return;}
+  setState('loading');
+  timer=setTimeout(()=>{calculate();submit.focus();},650);
+});
+byId('clear').addEventListener('click',()=>{history=[];renderHistory();submit.focus();});
+demo('start');
+</script>
+</body></html>
